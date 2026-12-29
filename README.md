@@ -4,5 +4,6 @@ A fast, private, single-file invoice studio that runs directly in your browser. 
 
 - **Storefront:** https://munabha.github.io/billmint/
 - **Live App Demo:** https://munabha.github.io/billmint/app.html
+- **Payment Support:** https://munabha.github.io/billmint/support.html
 
 One-time purchase · Zero monthly fees · Works offline · All data stays locally in your browser.

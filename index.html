@@ -372,6 +372,7 @@
       <a href="#templates">Templates</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a>
     </nav>
     <div class="head-cta">
       <a href="app.html" class="btn btn-sm">Demo</a>
@@ -682,6 +683,7 @@
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="support.html">Payment Support</a>
     </div>
   </div>
 </footer>
@@ -841,7 +843,7 @@
             showModal(
               'Verification issue',
               `<p>We received a response from Razorpay, but could not verify it automatically: ${err.message}.</p>` +
-              `<p>Please keep your payment ID and contact support.</p>`
+              `<p>Please keep your payment ID and visit <a href="support.html" style="color:var(--accent); font-weight:700">Payment Support</a>.</p>`
             );
           }
         }
@@ -849,7 +851,8 @@
       rzp.on('payment.failed', resp => {
         showModal(
           'Payment failed',
-          `<p>${(resp.error && resp.error.description) || 'The transaction could not be completed. No order was finalized.'}</p>`
+          `<p>${(resp.error && resp.error.description) || 'The transaction could not be completed. No order was finalized.'}</p>` +
+          `<p>If money was deducted, check <a href="support.html" style="color:var(--accent); font-weight:700">Payment Support</a>.</p>`
         );
       });
       rzp.open();
@@ -876,8 +879,10 @@
           `<li>Enter <strong>${priceLabel}</strong> as the payment amount.</li>` +
           `<li>Add <code>${planLabel}</code> and your <strong>email or WhatsApp</strong> in the note field.</li>` +
           `<li>Complete payment via UPI, Card, or Netbanking to receive <code>BillMint-Invoice-Studio.zip</code>.</li>` +
-          `</ol>`,
+          `</ol>` +
+          `<p style="margin:0; font-size:12.5px">Need help after paying? Visit <a href="support.html" style="color:var(--accent); font-weight:700">Payment Support</a>.</p>`,
           `<a href="${url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Pay ${priceLabel} on Razorpay</a>` +
+          `<a href="support.html" class="btn btn-sm">Payment Help</a>` +
           `<button type="button" class="btn btn-sm" id="modal-close">Cancel</button>`
         );
       } else if (url) {
@@ -887,8 +892,10 @@
       } else if (region === 'global') {
         showModal(
           `${planLabel} — ${priceLabel} USD`,
-          `<p>International PayPal checkout is available via a private payment link.</p>` +
-          `<p><strong>Seller setup:</strong> Create a PayPal.Me or PayPal Payment Link (no email shown publicly) or a Gumroad link, and paste it into <code>CHECKOUT_LINKS.global.${plan}</code> inside this file.</p>`
+          `<p>International PayPal checkout is available via a private payment link (no personal email is shown publicly).</p>` +
+          `<p>Request a private USD link through <a href="support.html" style="color:var(--accent); font-weight:700">Payment Support</a>.</p>`,
+          `<a href="support.html" class="btn btn-primary btn-sm">Request USD Link</a>` +
+          `<button type="button" class="btn btn-sm" id="modal-close">Close</button>`
         );
       } else {
         showModal(
